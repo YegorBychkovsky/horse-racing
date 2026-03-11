@@ -13,6 +13,7 @@ const currentRound = computed(() => {
   if (rounds.length === 0) return null
   if (!race.isRunning && !race.isPaused && race.raceResults.length > 0) {
     const lastResult = race.raceResults[race.raceResults.length - 1]
+    if (!lastResult) return rounds[race.currentRoundIndex] ?? null
     return rounds[lastResult.roundIndex] ?? rounds[race.currentRoundIndex] ?? null
   }
   return rounds[race.currentRoundIndex] ?? null
@@ -37,6 +38,7 @@ const displayPositions = computed(() => {
     return race.currentPositions
   }
   const lastResult = results[results.length - 1]
+  if (!lastResult) return race.currentPositions
   const map: Record<string, number> = {}
   lastResult.finishOrder.forEach((entry) => {
     const position = entry.position
